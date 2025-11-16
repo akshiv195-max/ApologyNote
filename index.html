@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+  <title>Apology Quiz - Cover and Questions</title>
+
+  <style>
+
+    body, html {
+
+      margin: 0; padding: 0; height: 100%;
+
+      font-family: Arial, sans-serif;
+
+      background-color: #28a745; /* Green for entire page background */
+
+      color: white;
+
+    }
+
+    #coverPage {
+
+      background-color: #28a745;
+
+      height: 100vh;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      color: white;
+
+      text-align: center;
+
+      padding: 20px;
+
+      box-sizing: border-box;
+
+    }
+
+    #coverPage h1 {
+
+      font-size: 64px;
+
+      margin-bottom: 30px;
+
+      user-select: none;
+
+    }
+
+    #instructionsList {
+
+      font-size: 22px;
+
+      text-align: left;
+
+      max-width: 600px;
+
+      margin: 0 auto 40px auto;
+
+      user-select: none;
+
+      color: white;
+
+    }
+
+    #instructionsList li {
+
+      margin: 12px 0;
+
+    }
+
+    #startQuizBtn {
+
+      background-color: white;
+
+      color: #28a745;
+
+      border: none;
+
+      border-radius: 30px;
+
+      padding: 20px 60px;
+
+      font-size: 28px;
+
+      cursor: pointer;
+
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+
+      transition: background-color 0.3s, color 0.3s;
+
+    }
+
+    #startQuizBtn:hover {
+
+      background-color: #e6e6e6;
+
+      color: #1f6b20;
+
+    }
+
+    #quizArea {
+
+      background-color: #007BFF; /* Blue quiz box */
+
+      border-radius: 25px;
+
+      padding: 60px 80px;
+
+      font-size: 30px;
+
+      max-width: 700px;
+
+      width: 100%;
+
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+
+      text-align: center;
+
+      margin: 40px auto;
+
+      box-sizing: border-box;
+
+      display: none;
+
+      color: white;
+
+    }
+
+    button.optionBtn {
+
+      background-color: white;
+
+      color: #007BFF;
+
+      border: 2px solid #007BFF;
+
+      border-radius: 30px;
+
+      padding: 25px 60px;
+
+      font-size: 24px;
+
+      box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+
+      cursor: pointer;
+
+      margin: 25px 15px 0 15px;
+
+      transition: background-color 0.3s, color 0.3s;
+
+      outline: none;
+
+      min-width: 200px;
+
+      text-align: left;
+
+      display: flex;
+
+      align-items: center;
+
+    }
+
+    .optionLabel {
+
+      font-weight: bold;
+
+      margin-right: 10px;
+
+      font-size: 22px;
+
+      user-select: none;
+
+    }
+
+    button.optionBtn:hover {
+
+      background-color: #e6f0ff;
+
+      color: #004aad;
+
+    }
+
+    #apologyNoteDisplay {
+
+      background-color: #007BFF;
+
+      border-radius: 25px;
+
+      padding: 50px 60px;
+
+      font-size: 28px;
+
+      max-width: 700px;
+
+      width: 100%;
+
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+
+      margin: 40px auto;
+
+      text-align: center;
+
+      color: white;
+
+      display: none;
+
+      box-sizing: border-box;
+
+    }
+
+    form#sendForm {
+
+      margin-top: 35px;
+
+      display: none;
+
+      max-width: 700px;
+
+      width: 100%;
+
+      text-align: center;
+
+      margin-left: auto;
+
+      margin-right: auto;
+
+    }
+
+    form#sendForm button {
+
+      padding: 25px 70px;
+
+      font-size: 26px;
+
+      background-color: #0056b3;
+
+      border-radius: 35px;
+
+      box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+
+      transition: background-color 0.3s;
+
+      color: white;
+
+      border: none;
+
+      cursor: pointer;
+
+      min-width: 230px;
+
+    }
+
+    form#sendForm button:hover {
+
+      background-color: #003d80;
+
+    }
+
+    #questionMedia {
+
+      margin-top: 30px;
+
+      max-width: 100%;
+
+      height: 390px;
+
+      border-radius: 15px;
+
+      box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+
+      object-fit: contain;
+
+    }
+
+    iframe#questionMedia {
+
+      border-radius: 15px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div id="coverPage">
+
+    <h1>Hello Ms.Designer</h1>
+
+    <ol id="instructionsList">
+
+      <!-- Instructions populated by JS -->
+
+    </ol>
+
+    <button id="startQuizBtn">Start Quiz</button>
+
+  </div>
+
+  <div id="quizArea"></div>
+
+  <div id="apologyNoteDisplay"></div>
+
+  <form id="sendForm" action="https://formsubmit.co/akshivbagga1@gmail.com" method="POST" >
+
+    <input type="hidden" name="_subject" value="Quiz Answers From Apology Quiz">
+
+    <input type="hidden"https://github.com/akshiv195-max"> <!-- Replace with your own URL -->
+
+    <input type="hidden" name="_captcha" value="false">
+
+    <input type="hidden" id="answersField" name="Answers" value="">
+
+    <button type="submit" id="submitBtn">NEXT</button>
+
+  </form>
+
+  <script>
+
+    const instructions = [
+
+      "Hi i hope you are doing well please complete this small quize.",
+
+      "I hope it lightens the mood and showcase my endeavour as the wise person also told me to do something unique.",
+
+      "Don't think that i am sending it very late banana mai bhout time laga yrr .",
+
+      "I learned coding, went through tutorials,struggled with codes,took me 4to 5 days.",
+
+      "So i request you to have fun and don't think much. I hope for a positive feedback.",
+
+      "You said words won't work so i took a little action.",
+
+      "The wise person told me to do something unique so here i am.",
+
+      "There is poem in the end i hope you read that, might expail how i am feeling."
+
+    ];
+
+    const instructionsList = document.getElementById('instructionsList');
+
+    instructions.forEach(text => {
+
+      const li = document.createElement('li');
+
+      li.textContent = text;
+
+      instructionsList.appendChild(li);
+
+    });
+
+    const questions = [
+
+      {"question":"One more chance? (can't let you go😭)","options":["Yes(I was messing with you)","Akshiv you are stupid"],"image":"https://i.pinimg.com/1200x/e7/d1/db/e7d1dbec370dc0e34d3dfb50704ed5df.jpg"},
+
+      {"question":"Pretty Please(gussa chod de ab🙏🏻)","options":["Do more effort","Not yet"],"image":"https://i.pinimg.com/736x/42/17/fa/4217faf0060c0ce3635a2ffa93532b6c.jpg"},
+
+      {"question":"Have I made you feel only sad once but also made you feel seen, femine, beautiful many times? (bas thoda emotional hu yrr i can be a little childish too)","options":["controlling emotions can be learned by time","😒😑"],"image":"https://i.pinimg.com/1200x/4e/59/b7/4e59b743d3c35b3bf115a11c73675f84.jpg"},
+
+      {"question":"Am I that bad to forgive? (only messed up in anger maaf kar de dosti mai itna toh chalta hai)","options":["No(just you realized late and you can make it better)","Who knows?"],"image":"https://i.pinimg.com/736x/5b/74/d8/5b74d8ac2de2e947c3289d3c792e6e1e.jpg"},
+
+      {"question":"Do you secretly want to forgive me but just like seeing me panic a little??","options":["Yes let's stop fighting","I am enjoying it"],"image":"https://i.pinimg.com/736x/dd/bd/ac/ddbdacd60c3f632f4ff1ecb6faf76999.jpg"},
+
+      {"question":"WHAT YOU LIKE IN ME?? 🫣(just a humorous ques ans anything and move ahead)","options":["ME","Yourself in my eyes"],"image":"https://i.pinimg.com/1200x/ea/6a/f2/ea6af2d4f6ab7bd239d7ef5b6871f0ab.jpg"},
+
+      {"question":"If you were me would you still be mad??","options":["A little but will forgive"," probably"],"image":"https://i.pinimg.com/736x/ff/de/36/ffde36f0d88faa9b6a75f24d1a2265bf.jpg"},
+
+      {"question":"If being emotional was a crime then ik i am guilty and you can be the judge of it","options":["Not guilty","Let the prosecution continue"],"image":"https://i.pinimg.com/736x/e1/f4/fa/e1f4fa1fa5eb5ad5e82b36cec791a34e.jpg"},
+
+      {"question":"If you ever feel ready, is there a way you’d like to see us work through this as a team?","options":["Make your own destiny","Leave it on destiny"],"image":"https://i.pinimg.com/736x/af/55/0b/af550b82c8f6f36b138796e5cf1aa4d3.jpg"},
+
+      {"question":"Will my EFFORTS be worthless??(i even learned coding for you😣)","options":["Yes","No"],"image":"https://i.pinimg.com/736x/cc/77/5e/cc775e73045bd76dbc9cbd4ec4f86624.jpg"},
+
+      {"question":"What do you beleive in(if you dont know any  the Theory ans anything i will explain later)??","options":["The Train Theory","Invisible String Theory"],"image": "https://i.pinimg.com/736x/20/d6/8c/20d68c7eecc4dd007a7741cdc4eee97d.jpg"},
+
+      {"question":"Why do you think i am going this far?? (the characters in the video too misunderstood each other but reality was different)","options":["I care for my friends","You are special to me"],"video":"https://www.youtube.com/embed/vX04zK7C_d4?autoplay=1&mute=1"}
+
+    ];
+
+    const apologyNote = "I spoke in anger,hurt you deep. now your silence is the pain i keep. your missing texts feels like a tear,Your fading steps is my biggest fear. So dont walk out, dont fade from me, Forgive my flaws,let us still be. It hurts to see you drifting through,Because this friendship still chooses you";
+
+    let currentQuestionIndex = 0;
+
+    let answers = [];
+
+    const coverPage = document.getElementById('coverPage');
+
+    const quizArea = document.getElementById('quizArea');
+
+    const apologyDiv = document.getElementById('apologyNoteDisplay');
+
+    const answersField = document.getElementById('answersField');
+
+    const sendForm = document.getElementById('sendForm');
+
+    const startQuizBtn = document.getElementById('startQuizBtn');
+
+    startQuizBtn.onclick = function() {
+
+      coverPage.style.display = 'none';
+
+      quizArea.style.display = 'block';
+
+      showQuestion();
+
+    }
+
+    function showQuestion() {
+
+      if (currentQuestionIndex >= questions.length) {
+
+        showApology();
+
+        return;
+
+      }
+
+      const q = questions[currentQuestionIndex];
+
+      let mediaHTML = '';
+
+      if (q.video) {
+
+        mediaHTML = `<iframe id="questionMedia" width="100%" height="390"
+
+          src="${q.video}" frameborder="0"
+
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+
+          allowfullscreen muted></iframe>`;
+
+      } else if (q.image) {
+
+        mediaHTML = `<img id="questionMedia" src="${q.image}" alt="Question Media" />`;
+
+      }
+
+      quizArea.innerHTML = `
+
+        <h3>${currentQuestionIndex + 1}. ${q.question}</h3>
+
+        <button class="optionBtn" onclick="optionClicked(0)"><span class="optionLabel">A.</span> ${q.options[0]}</button>
+
+        <button class="optionBtn" onclick="optionClicked(1)"><span class="optionLabel">B.</span> ${q.options[1]}</button>
+
+        ${mediaHTML}
+
+      `;
+
+      apologyDiv.style.display = 'none';
+
+      sendForm.style.display = 'none';
+
+    }
+
+    window.optionClicked = function(optionIndex) {
+
+      answers[currentQuestionIndex] = questions[currentQuestionIndex].options[optionIndex];
+
+      currentQuestionIndex++;
+
+      if (currentQuestionIndex < questions.length) {
+
+        showQuestion();
+
+      } else {
+
+        showApology();
+
+      }
+
+    }
+
+    function showApology() {
+
+      quizArea.style.display = 'none';
+
+      apologyDiv.textContent = apologyNote;
+
+      apologyDiv.style.display = 'block';
+
+      let summary = 'Quiz Answers:\n\n';
+
+      for (let i = 0; i < answers.length; i++) {
+
+        summary += `${i+1}. ${questions[i].question}\nAnswer: ${answers[i]}\n\n`;
+
+      }
+
+      answersField.value = summary;
+
+      sendForm.style.display = 'block';
+
+    }
+
+  </script>
+
+</body>
+
+</html>
+
